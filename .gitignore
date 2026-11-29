@@ -1,0 +1,14 @@
+# model weights (about 250 MB) - recreate with: python run_experiments.py
+model/
+.candidates/
+# caches and environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+# reports/ is committed on purpose
