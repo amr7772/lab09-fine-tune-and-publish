@@ -1,0 +1,41 @@
+text,label
+why was I charged twice for the same ride?,billing
+I got charged 12 dollars even though I only used the bike for five minutes.,billing
+The app says my trip was free but money was taken from my card.,billing
+I still havent received my refund from last week.,billing
+You charged me for a full hour when I returned the bike after 20 minutes.,billing
+I dont understand why there is an extra service fee on my bill.,billing
+My bank statement shows a payment to your company that I never approved.,billing
+I was charged a parking fee even though I left the bike in the correct station.,billing
+Can someone explain why my membership payment went through three times this month?,billing
+I cancelled my subscription but you keep taking money from my account every month.,billing
+the bike brakes are not working properly.,bike_fault
+One of the pedals keeps falling off while I ride.,bike_fault
+The front tire is flat and I couldnt use the bike.,bike_fault
+The electric bike suddenly stopped working in the middle of my trip.,bike_fault
+The seat keeps moving down even after I lock it in place.,bike_fault
+I rented a bike today and the chain came off after just two minutes.,bike_fault
+the handlebar is loose and makes the bike difficult to control.,bike_fault
+"The battery was almost empty when I unlocked the bike, even though the app showed 80%.",bike_fault
+My bike made a strange noise and the back wheel started shaking badly during the ride.,bike_fault
+I had to walk several blocks because the bike stopped responding and the lock wouldnt open.,bike_fault
+there are no bikes available at this station.,station
+I couldnt return the bike because all the parking spots were occupied.,station
+The station is showing as available on the map but there are no bikes there.,station
+The docking station didnt recognize my bike when I tried to return it.,station
+I parked the bike correctly but the app still says my trip is active.,station
+The station near my office has been out of service for three days.,station
+There is a bike stuck in the docking point and nobody can remove it.,station
+I had to ride another 15 minutes because the nearest station was completely full.,station
+"The map shows a station on this street, but I couldnt find it anywhere.",station
+Why do you keep showing empty stations as having available bikes? This is really frustrating.,station
+I cant log into my account.,account
+the app keeps crashing whenever I try to unlock a bike.,account
+I forgot my password but the reset email never arrives.,account
+My account was blocked for no reason and I need access urgently.,account
+"The app keeps asking me to verify my phone number, but the code never works.",account
+I updated the app yesterday and now it wont open on my phone.,account
+I cant add my new credit card because the payment page keeps giving me an error.,account
+My ride history disappeared from the account and I need the receipts for my expenses.,account
+"I tried creating a new account but it says my email is already registered, even though I cant find any existing account.",account
+"The GPS permission is enabled but the app still says it cannot detect my location, so I cant see any nearby bikes.",account
