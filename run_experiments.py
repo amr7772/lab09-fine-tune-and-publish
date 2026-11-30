@@ -2,6 +2,7 @@
 
 python run_experiments.py            # full grid (CPU: roughly 30-60 minutes)
 python run_experiments.py --quick    # tiny smoke run to check the code
+python run_experiments.py --own-only # score data/own_messages.csv with the saved model
 """
 
 from __future__ import annotations
@@ -71,10 +72,34 @@ def tune(train, val, tokenizer, size: int, log) -> dict:
     return {r.variant: {"lr": r.lr, "epochs": int(r.epochs)} for r in best.itertuples()}
 
 
+def score_own_only() -> None:
+    """Score the 40 hand-written messages once, with the already saved choices."""
+    final = json.loads((REPORTS / "final.json").read_text())
+    train, _, _ = split_data(load_tickets(), seed=SPLIT_SEED)
+    sample = sample_train(train, final["train_rows"], seed=0)
+    own = load_own_messages()
+    for name in BASELINES:
+        model = fit_baseline(name, sample["text"], sample["label"], 0)
+        final["own_messages"][name] = score(own["label"], model.predict(own["text"]))
+    tuned = ft.build_model(final["model_variant"], 0, name="model")
+    tok = ft.load_tokenizer("model")
+    name = f"distilbert_{final['model_variant']}"
+    final["own_messages"][name] = score(
+        own["label"], ft.predict(tuned, tok, own["text"])
+    )
+    (REPORTS / "final.json").write_text(json.dumps(final, indent=2))
+    write_model_card(final, Path("model") / "README.md")
+    print(json.dumps(final["own_messages"], indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true")
+    parser.add_argument("--own-only", action="store_true")
     args = parser.parse_args()
+    if args.own_only:
+        score_own_only()
+        return
     sizes, seeds = (SIZES, SEEDS) if not args.quick else ([40, 80], [0])
     REPORTS.mkdir(exist_ok=True)
     log_lines: list[str] = []
