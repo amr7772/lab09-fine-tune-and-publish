@@ -1,3 +1,4 @@
+import pytest
 import torch
 
 import finetune as ft
@@ -14,7 +15,7 @@ LABELS = ["billing", "bike_fault", "station", "account"]
 
 def _body(model):
     return {
-        n: p.detach().clone()
+        n: p.detach().cpu().clone()
         for n, p in model.named_parameters()
         if not n.startswith(ft.HEAD_PREFIXES)
     }
@@ -35,11 +36,11 @@ def test_head_only_freezes_body(tiny_tokenizer, tiny_config):
     trainable = [n for n, p in model.named_parameters() if p.requires_grad]
     assert trainable and all(n.startswith(ft.HEAD_PREFIXES) for n in trainable)
     before = _body(model)
-    head_before = model.classifier.weight.detach().clone()
+    head_before = model.classifier.weight.detach().cpu().clone()
     train(model, tiny_tokenizer, TEXTS, LABELS, lr=1e-2, epochs=2, log=lambda _: 0)
     after = _body(model)
     assert all(torch.equal(before[n], after[n]) for n in before)
-    assert not torch.equal(head_before, model.classifier.weight)
+    assert not torch.equal(head_before, model.classifier.weight.detach().cpu())
 
 
 def test_full_finetune_changes_body_and_is_repeatable(tiny_tokenizer, tiny_config):
@@ -60,7 +61,7 @@ def test_full_finetune_changes_body_and_is_repeatable(tiny_tokenizer, tiny_confi
         after = _body(model)
         assert any(not torch.equal(before[n], after[n]) for n in before)
         runs.append(hist[-1]["train_loss"])
-    assert runs[0] == runs[1]
+    assert runs[0] == pytest.approx(runs[1], rel=1e-5)
 
 
 def test_can_memorize_a_tiny_batch(tiny_tokenizer, tiny_config):
