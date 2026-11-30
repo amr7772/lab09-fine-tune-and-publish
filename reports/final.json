@@ -28,5 +28,18 @@
       "macro_f1": 0.9102148242993313
     }
   },
-  "own_messages": {}
+  "own_messages": {
+    "most_common": {
+      "accuracy": 0.25,
+      "macro_f1": 0.1
+    },
+    "tfidf_logreg": {
+      "accuracy": 0.85,
+      "macro_f1": 0.8498120300751879
+    },
+    "distilbert_full": {
+      "accuracy": 0.925,
+      "macro_f1": 0.9244322928533454
+    }
+  }
 }
