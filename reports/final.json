@@ -1,0 +1,32 @@
+{
+  "chosen_method": "distilbert_full",
+  "model_variant": "full",
+  "settings": {
+    "full": {
+      "lr": 5e-05,
+      "epochs": 4
+    },
+    "head": {
+      "lr": 0.002,
+      "epochs": 8
+    }
+  },
+  "split_seed": 42,
+  "train_rows": 600,
+  "test_rows": 240,
+  "test": {
+    "most_common": {
+      "accuracy": 0.2916666666666667,
+      "macro_f1": 0.11290322580645161
+    },
+    "tfidf_logreg": {
+      "accuracy": 0.8666666666666667,
+      "macro_f1": 0.8628220383766348
+    },
+    "distilbert_full": {
+      "accuracy": 0.9083333333333333,
+      "macro_f1": 0.9102148242993313
+    }
+  },
+  "own_messages": {}
+}

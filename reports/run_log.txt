@@ -1,0 +1,172 @@
+split: train=720 val=240 test=240
+[tune] head lr=0.0005
+  epoch 1: train_loss=1.2829, val_accuracy=0.5833
+  epoch 2: train_loss=1.0030, val_accuracy=0.6833
+  epoch 3: train_loss=0.8125, val_accuracy=0.7083
+  epoch 4: train_loss=0.7162, val_accuracy=0.7792
+  epoch 5: train_loss=0.6211, val_accuracy=0.7625
+  epoch 6: train_loss=0.5735, val_accuracy=0.7958
+  epoch 7: train_loss=0.5646, val_accuracy=0.7583
+  epoch 8: train_loss=0.4568, val_accuracy=0.7958
+[tune] head lr=0.002
+  epoch 1: train_loss=1.1963, val_accuracy=0.7208
+  epoch 2: train_loss=0.7839, val_accuracy=0.6458
+  epoch 3: train_loss=0.6484, val_accuracy=0.7083
+  epoch 4: train_loss=0.5197, val_accuracy=0.8000
+  epoch 5: train_loss=0.5079, val_accuracy=0.7792
+  epoch 6: train_loss=0.4770, val_accuracy=0.7750
+  epoch 7: train_loss=0.4153, val_accuracy=0.7708
+  epoch 8: train_loss=0.4436, val_accuracy=0.8292
+[tune] full lr=3e-05
+  epoch 1: train_loss=1.2987, val_accuracy=0.7833
+  epoch 2: train_loss=0.7761, val_accuracy=0.8667
+  epoch 3: train_loss=0.3444, val_accuracy=0.8917
+  epoch 4: train_loss=0.2090, val_accuracy=0.9042
+[tune] full lr=5e-05
+  epoch 1: train_loss=1.2090, val_accuracy=0.8333
+  epoch 2: train_loss=0.4982, val_accuracy=0.8958
+  epoch 3: train_loss=0.2238, val_accuracy=0.9042
+  epoch 4: train_loss=0.1714, val_accuracy=0.9083
+settings chosen on validation: {'full': {'lr': 5e-05, 'epochs': 4}, 'head': {'lr': 0.002, 'epochs': 8}}
+[run] distilbert_head size=100 seed=0 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.4723, val_accuracy=0.5542
+  epoch 2: train_loss=1.2012, val_accuracy=0.6125
+  epoch 3: train_loss=0.9825, val_accuracy=0.6208
+  epoch 4: train_loss=0.8097, val_accuracy=0.6750
+  epoch 5: train_loss=0.6929, val_accuracy=0.6958
+  epoch 6: train_loss=0.5845, val_accuracy=0.7083
+  epoch 7: train_loss=0.5761, val_accuracy=0.6958
+  epoch 8: train_loss=0.4504, val_accuracy=0.7417
+[run] distilbert_full size=100 seed=0 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=1.3602, val_accuracy=0.4458
+  epoch 2: train_loss=1.2005, val_accuracy=0.6417
+  epoch 3: train_loss=0.8866, val_accuracy=0.8458
+  epoch 4: train_loss=0.5512, val_accuracy=0.8250
+[run] distilbert_head size=100 seed=1 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.4932, val_accuracy=0.3583
+  epoch 2: train_loss=1.1225, val_accuracy=0.5792
+  epoch 3: train_loss=0.8993, val_accuracy=0.6792
+  epoch 4: train_loss=0.6616, val_accuracy=0.7083
+  epoch 5: train_loss=0.5558, val_accuracy=0.7583
+  epoch 6: train_loss=0.5207, val_accuracy=0.7250
+  epoch 7: train_loss=0.4788, val_accuracy=0.7250
+  epoch 8: train_loss=0.3940, val_accuracy=0.7708
+[run] distilbert_full size=100 seed=1 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=1.3574, val_accuracy=0.6708
+  epoch 2: train_loss=1.0989, val_accuracy=0.7875
+  epoch 3: train_loss=0.7373, val_accuracy=0.8583
+  epoch 4: train_loss=0.4400, val_accuracy=0.8500
+[run] distilbert_head size=100 seed=2 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.3353, val_accuracy=0.3417
+  epoch 2: train_loss=1.0734, val_accuracy=0.5250
+  epoch 3: train_loss=0.8466, val_accuracy=0.6417
+  epoch 4: train_loss=0.7036, val_accuracy=0.6667
+  epoch 5: train_loss=0.6589, val_accuracy=0.6500
+  epoch 6: train_loss=0.5654, val_accuracy=0.7083
+  epoch 7: train_loss=0.6065, val_accuracy=0.7167
+  epoch 8: train_loss=0.4317, val_accuracy=0.7667
+[run] distilbert_full size=100 seed=2 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=1.3704, val_accuracy=0.4542
+  epoch 2: train_loss=1.1079, val_accuracy=0.7292
+  epoch 3: train_loss=0.7805, val_accuracy=0.8208
+  epoch 4: train_loss=0.4900, val_accuracy=0.8583
+[run] distilbert_head size=300 seed=0 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.1963, val_accuracy=0.7208
+  epoch 2: train_loss=0.7839, val_accuracy=0.6458
+  epoch 3: train_loss=0.6484, val_accuracy=0.7083
+  epoch 4: train_loss=0.5197, val_accuracy=0.8000
+  epoch 5: train_loss=0.5079, val_accuracy=0.7792
+  epoch 6: train_loss=0.4770, val_accuracy=0.7750
+  epoch 7: train_loss=0.4153, val_accuracy=0.7708
+  epoch 8: train_loss=0.4436, val_accuracy=0.8292
+[run] distilbert_full size=300 seed=0 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=1.2090, val_accuracy=0.8333
+  epoch 2: train_loss=0.4982, val_accuracy=0.8958
+  epoch 3: train_loss=0.2238, val_accuracy=0.9042
+  epoch 4: train_loss=0.1714, val_accuracy=0.9083
+[run] distilbert_head size=300 seed=1 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.1275, val_accuracy=0.7375
+  epoch 2: train_loss=0.5974, val_accuracy=0.6958
+  epoch 3: train_loss=0.5186, val_accuracy=0.7125
+  epoch 4: train_loss=0.4533, val_accuracy=0.7583
+  epoch 5: train_loss=0.3816, val_accuracy=0.8167
+  epoch 6: train_loss=0.3347, val_accuracy=0.8250
+  epoch 7: train_loss=0.3216, val_accuracy=0.8208
+  epoch 8: train_loss=0.3005, val_accuracy=0.7458
+[run] distilbert_full size=300 seed=1 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=1.1057, val_accuracy=0.8625
+  epoch 2: train_loss=0.3653, val_accuracy=0.9208
+  epoch 3: train_loss=0.1686, val_accuracy=0.9375
+  epoch 4: train_loss=0.1174, val_accuracy=0.9208
+[run] distilbert_head size=300 seed=2 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.1898, val_accuracy=0.6375
+  epoch 2: train_loss=0.8022, val_accuracy=0.6583
+  epoch 3: train_loss=0.6265, val_accuracy=0.7875
+  epoch 4: train_loss=0.4994, val_accuracy=0.7917
+  epoch 5: train_loss=0.3933, val_accuracy=0.8250
+  epoch 6: train_loss=0.3966, val_accuracy=0.7792
+  epoch 7: train_loss=0.3403, val_accuracy=0.8375
+  epoch 8: train_loss=0.4064, val_accuracy=0.7625
+[run] distilbert_full size=300 seed=2 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=1.1409, val_accuracy=0.8458
+  epoch 2: train_loss=0.4465, val_accuracy=0.8958
+  epoch 3: train_loss=0.2060, val_accuracy=0.9000
+  epoch 4: train_loss=0.1557, val_accuracy=0.9000
+[run] distilbert_head size=600 seed=0 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=1.0586, val_accuracy=0.7125
+  epoch 2: train_loss=0.5977, val_accuracy=0.8208
+  epoch 3: train_loss=0.5210, val_accuracy=0.8083
+  epoch 4: train_loss=0.4500, val_accuracy=0.8417
+  epoch 5: train_loss=0.4111, val_accuracy=0.8500
+  epoch 6: train_loss=0.3790, val_accuracy=0.7875
+  epoch 7: train_loss=0.3761, val_accuracy=0.8583
+  epoch 8: train_loss=0.3414, val_accuracy=0.8042
+[run] distilbert_full size=600 seed=0 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=0.9270, val_accuracy=0.8875
+  epoch 2: train_loss=0.2403, val_accuracy=0.9167
+  epoch 3: train_loss=0.1752, val_accuracy=0.9042
+  epoch 4: train_loss=0.1628, val_accuracy=0.9042
+[run] distilbert_head size=600 seed=1 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=0.9948, val_accuracy=0.7208
+  epoch 2: train_loss=0.5648, val_accuracy=0.8292
+  epoch 3: train_loss=0.4817, val_accuracy=0.8500
+  epoch 4: train_loss=0.4834, val_accuracy=0.8333
+  epoch 5: train_loss=0.3976, val_accuracy=0.8375
+  epoch 6: train_loss=0.3577, val_accuracy=0.7917
+  epoch 7: train_loss=0.3531, val_accuracy=0.8000
+  epoch 8: train_loss=0.3003, val_accuracy=0.8458
+[run] distilbert_full size=600 seed=1 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=0.8037, val_accuracy=0.9292
+  epoch 2: train_loss=0.1938, val_accuracy=0.9083
+  epoch 3: train_loss=0.1611, val_accuracy=0.9125
+  epoch 4: train_loss=0.1440, val_accuracy=0.8958
+[run] distilbert_head size=600 seed=2 {'lr': 0.002, 'epochs': 8}
+  epoch 1: train_loss=0.9950, val_accuracy=0.7000
+  epoch 2: train_loss=0.5961, val_accuracy=0.8250
+  epoch 3: train_loss=0.5036, val_accuracy=0.8167
+  epoch 4: train_loss=0.4032, val_accuracy=0.8417
+  epoch 5: train_loss=0.4009, val_accuracy=0.8458
+  epoch 6: train_loss=0.3661, val_accuracy=0.8292
+  epoch 7: train_loss=0.3555, val_accuracy=0.8250
+  epoch 8: train_loss=0.3392, val_accuracy=0.8125
+[run] distilbert_full size=600 seed=2 {'lr': 5e-05, 'epochs': 4}
+  epoch 1: train_loss=0.8438, val_accuracy=0.8958
+  epoch 2: train_loss=0.2088, val_accuracy=0.9125
+  epoch 3: train_loss=0.1721, val_accuracy=0.9042
+  epoch 4: train_loss=0.1567, val_accuracy=0.9125
+
+         method  size     mean      min      max  runs
+distilbert_full   100 0.844444 0.825000 0.858333     3
+distilbert_full   300 0.909722 0.900000 0.920833     3
+distilbert_full   600 0.904167 0.895833 0.912500     3
+distilbert_head   100 0.759722 0.741667 0.770833     3
+distilbert_head   300 0.779167 0.745833 0.829167     3
+distilbert_head   600 0.820833 0.804167 0.845833     3
+    most_common   100 0.287500 0.287500 0.287500     3
+    most_common   300 0.287500 0.287500 0.287500     3
+    most_common   600 0.287500 0.287500 0.287500     3
+   tfidf_logreg   100 0.770833 0.733333 0.808333     3
+   tfidf_logreg   300 0.844444 0.816667 0.883333     3
+   tfidf_logreg   600 0.840278 0.833333 0.845833     3
+chosen on validation: distilbert_full; best fine-tuned: full
+WARNING: data/own_messages.csv not found; own messages not scored
