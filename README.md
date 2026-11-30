@@ -102,7 +102,20 @@ above TF-IDF, and the gap is larger than the spread between seeds.
 ## Your own 40 messages
 
 `data/own_messages.csv` holds 40 messages I wrote myself, ten per queue, never used
-for training or for choosing settings. Results: to be added after scoring.
+for training or for choosing settings. I scored them once, with the same three
+models that were scored on the test rows (`python run_experiments.py --own-only`):
+
+| Method | Own 40 accuracy | Own 40 macro F1 | Test accuracy |
+|---|---|---|---|
+| Most common | 0.250 | 0.100 | 0.292 |
+| TF-IDF + LR | 0.850 | 0.850 | 0.867 |
+| DistilBERT full | 0.925 | 0.924 | 0.908 |
+
+The fine-tuned model got 37 of 40 right. Its three mistakes: a returned bike that
+the app still shows as on a trip (station, predicted bike_fault), and two account
+messages about adding a credit card and missing ride receipts (predicted billing).
+Those two use money words, so I can see why the model chose billing. With only 40
+messages, one mistake moves accuracy by 2.5 points, so these numbers are rough.
 
 ## Publishing
 
