@@ -20,6 +20,7 @@ MAX_LENGTH = 64
 LABEL2ID = {label: i for i, label in enumerate(LABELS)}
 ID2LABEL = dict(enumerate(LABELS))
 HEAD_PREFIXES = ("pre_classifier", "classifier")
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def set_seed(seed: int) -> None:
@@ -71,12 +72,12 @@ def _loader(tokenizer, texts, labels=None, batch_size=16, shuffle=False, seed=0)
 
 
 def predict_proba(model, tokenizer, texts, batch_size: int = 64) -> np.ndarray:
-    model.eval()
+    model.to(DEVICE).eval()
     out = []
     with torch.no_grad():
         for batch in _loader(tokenizer, texts, batch_size=batch_size):
-            logits = model(**batch).logits
-            out.append(torch.softmax(logits, dim=-1).numpy())
+            logits = model(**batch.to(DEVICE)).logits
+            out.append(torch.softmax(logits, dim=-1).cpu().numpy())
     return np.concatenate(out) if out else np.zeros((0, len(LABELS)))
 
 
@@ -99,6 +100,7 @@ def train(
 ) -> list[dict]:
     """Plain training loop. Returns one row per epoch: loss and val accuracy."""
     set_seed(seed)
+    model.to(DEVICE)
     params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=lr)
     loader = _loader(
@@ -109,6 +111,7 @@ def train(
         model.train()
         total, count = 0.0, 0
         for batch in loader:
+            batch = batch.to(DEVICE)
             optimizer.zero_grad()
             loss = model(**batch).loss
             loss.backward()
